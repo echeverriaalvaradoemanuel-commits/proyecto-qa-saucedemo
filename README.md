@@ -13,7 +13,9 @@ API local: **http://127.0.0.1:3035**. El docente no envió `Recursos_QA.zip` (co
 
 ## Repositorio en GitHub
 
-Enlace: **PENDIENTE: pegar aquí el enlace del repositorio**
+Enlace: **https://github.com/echeverriaalvaradoemanuel-commits/proyecto-qa-saucedemo**
+
+Hallazgos (Issues): https://github.com/echeverriaalvaradoemanuel-commits/proyecto-qa-saucedemo/issues
 
 Los hallazgos están en la pestaña *Issues* del repositorio (HAL-01 a HAL-05). Los enlaces de cada uno están en `03_Hallazgos/Indice_hallazgos.md`.
 
