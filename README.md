@@ -110,4 +110,4 @@ Cómo se verificó:
 - Cada hallazgo se comparó con su captura y se reprodujo siguiendo sus pasos.
 - Los resultados de Postman y k6 son los que se obtuvieron al ejecutarlos sobre la API de reemplazo, porque no se recibió la API del docente.
 - La API de reemplazo también se escribió con ayuda de Claude y se revisó contra lo que pide la guía (rutas, códigos y campos).
-- PENDIENTE: escribir aquí qué casos repitió el equipo a mano y qué partes del código revisó cada integrante.
+- Emanuel repitió a mano en Chrome los casos CP-01 (inicio de sesión), CP-02 (usuario bloqueado) y CP-10 (compra completa), y obtuvo los mismos resultados que aparecen en el Excel. También leyó el código de Playwright de esos tres casos para poder explicarlo.
