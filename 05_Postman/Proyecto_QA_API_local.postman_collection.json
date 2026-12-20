@@ -1,0 +1,255 @@
+{
+  "info": {
+    "_postman_id": "ebb0a66e-0d6b-42c5-8121-b7256f25a24f",
+    "name": "Proyecto QA - API local de productos",
+    "description": "Cinco operaciones en orden: GET, POST, GET por ID, PUT y DELETE. Ejecutar con la API local abierta (node api.cjs).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-01 GET /productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"La respuesta es un arreglo con productos\", function () {",
+              "    const datos = pm.response.json();",
+              "    pm.expect(datos).to.be.an(\"array\");",
+              "    pm.expect(datos.length).to.be.above(0);",
+              "    datos.forEach(function (p) {",
+              "        pm.expect(p).to.have.property(\"id\");",
+              "        pm.expect(p.nombre).to.be.a(\"string\");",
+              "        pm.expect(p.precio).to.be.a(\"number\");",
+              "    });",
+              "});",
+              "pm.test(\"El listado inicial incluye un cuaderno\", function () {",
+              "    const nombres = pm.response.json().map(p => String(p.nombre).toLowerCase());",
+              "    pm.expect(nombres.some(n => n.includes(\"cuaderno\"))).to.be.true;",
+              "});",
+              "pm.test(\"Tiempo de respuesta menor a 300 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"limiteMs\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-02 POST /productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const enviado = { nombre: \"Lápiz QA\", precio: 1500 };",
+              "pm.test(\"Código 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"El producto creado tiene ID y conserva los datos\", function () {",
+              "    const p = pm.response.json();",
+              "    pm.expect(p).to.be.an(\"object\");",
+              "    pm.expect(p).to.have.property(\"id\");",
+              "    pm.expect(p.nombre).to.eql(enviado.nombre);",
+              "    pm.expect(p.precio).to.eql(enviado.precio);",
+              "    pm.collectionVariables.set(\"productoId\", p.id);",
+              "});",
+              "pm.test(\"Tiempo de respuesta menor a 300 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"limiteMs\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Lápiz QA\",\n  \"precio\": 1500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-03 GET /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"El ID y los campos coinciden con el registro creado\", function () {",
+              "    const p = pm.response.json();",
+              "    pm.expect(String(p.id)).to.eql(String(pm.collectionVariables.get(\"productoId\")));",
+              "    pm.expect(p.nombre).to.eql(\"Lápiz QA\");",
+              "    pm.expect(p.precio).to.eql(1500);",
+              "});",
+              "pm.test(\"Tiempo de respuesta menor a 300 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"limiteMs\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos/{{productoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "{{productoId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-04 PUT /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Cambian los datos y se conserva el ID\", function () {",
+              "    const p = pm.response.json();",
+              "    pm.expect(String(p.id)).to.eql(String(pm.collectionVariables.get(\"productoId\")));",
+              "    pm.expect(p.nombre).to.eql(\"Lápiz QA editado\");",
+              "    pm.expect(p.precio).to.eql(2000);",
+              "});",
+              "pm.test(\"Tiempo de respuesta menor a 300 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"limiteMs\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/productos/{{productoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "{{productoId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Lápiz QA editado\",\n  \"precio\": 2000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-05 DELETE /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"El campo eliminado contiene el ID enviado\", function () {",
+              "    const r = pm.response.json();",
+              "    pm.expect(r).to.have.property(\"eliminado\");",
+              "    pm.expect(String(r.eliminado)).to.eql(String(pm.collectionVariables.get(\"productoId\")));",
+              "});",
+              "pm.test(\"Tiempo de respuesta menor a 300 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"limiteMs\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos/{{productoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "{{productoId}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3035"
+    },
+    {
+      "key": "productoId",
+      "value": ""
+    },
+    {
+      "key": "limiteMs",
+      "value": "300"
+    }
+  ]
+}
